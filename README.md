@@ -1,146 +1,89 @@
-# BrainStorm 2026 - Track 2: The "Compass" Challenge
+# BrainStorm 2026 - Track 3: BCI Calibration
 
-Build a real-time visualization tool to guide neurosurgeons in placing a brain-computer interface array over the optimal region of the motor cortex.
+🏆 **1st Place — $1,000 Prize**
 
-## 🚀 New: Modern Web Application
+A simple, engaging calibration interface for brain-computer interface training. Replaces boring calibration dots with fun, accessible activities that naturally capture cursor, click, and dwell data.
 
-We've created a beautiful, production-ready web application with three visualization modes tailored to different user personas. Check out the [`web_app/`](./web_app/) directory for the full Next.js application ready to deploy on Vercel!
+## 🚀 Live Demo
 
-## 🎯 The Challenge
+**[haptic-sigma.vercel.app](https://haptic-sigma.vercel.app)**
 
-Design and build a web application that:
-- Processes a live stream of neural data from a 1024-channel micro-ECoG array
-- Identifies **areas** of functionally tuned neural activity (not just individual transient hotspots)
-- Visualizes tuned regions relative to the array position
-- Provides clear, intuitive visual guidance for array placement optimization
-- Works in the high-pressure environment of an operating room
+## 🎯 What It Is
 
-> **Key insight**: Neural activity over tuned regions is not uniform — it depends on cursor movement direction. A good solution identifies coherent **areas of interest** rather than chasing individual activation spikes.
+Calibrating a BCI requires collecting training data from the user — typically by asking them to track or click moving dots. That's tedious and exhausting, especially for users with motor impairments.
 
-## 📚 Documentation
+We built engaging activities that collect the same signals (cursor movement, clicks, dwell) while feeling like games:
 
-| Document | Purpose |
-|----------|---------|
-| **[Overview](docs/overview.md)** | Challenge description, requirements, judging criteria |
-| **[Installation](docs/installation.md)** | Setup instructions |
-| **[Getting Started](docs/getting_started.md)** | Development workflow and signal processing hints |
-| **[Data](docs/data.md)** | Dataset formats, signal content, and processing guidance |
-| **[Data Stream](docs/data_stream.md)** | WebSocket protocol reference |
-| **[User Persona](docs/user_persona.md)** | Understanding your target user |
-| **[Submissions](docs/submissions.md)** | Live evaluation and how to submit |
-| **[FAQ](docs/faq.md)** | Common questions and rules |
+1. **🎯 Target Practice** — Click on targets (captures clicks)
+2. **🫧 Bubble Pop** — Click or hover to pop bubbles (captures clicks + dwell)
+3. **✨ Path Tracing** — Draw paths with the mouse (captures cursor movements)
+4. **🧭 Edge Explorer** — Explore screen edges (captures range-of-motion)
+5. **🎪 Precision Challenge** — Fine-motor precision tasks
 
-## 🚀 Quick Start
+## 🧠 Data Captured
+
+- ✅ Cursor movements (Path Tracing, Edge Explorer)
+- ✅ Click events (Target Practice, Bubble Pop, Precision Challenge)
+- ✅ Dwell-to-click (Bubble Pop hover)
+
+All session data is logged via `calibration_app/src/lib/dataLogger.ts` for downstream model training.
+
+## ♿ Designed for Accessibility
+
+- Large touch targets (60–100px)
+- High contrast colors
+- Clear instructions, no time pressure
+- No rapid reflexes required
+- Keyboard accessible (tab + enter)
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Deployment**: Vercel
+
+## ⚡ Quick Start
 
 ```bash
-# 1. Install UV (if needed)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 2. Setup
-make install
-
-# 3. Download data (start with super_easy, develop with hard)
-uv run python -m scripts.download super_easy
-uv run python -m scripts.download hard
-
-# 4. Stream data (Terminal 1)
-uv run brainstorm-stream --from-file data/hard/
-
-# 5. Run example app (Terminal 2)
-uv run brainstorm-serve
-# Open http://localhost:8000
+cd calibration_app
+npm install
+npm run dev
 ```
 
-The example app shows a basic heatmap. **Your solution should go far beyond this!**
+Open [http://localhost:3001](http://localhost:3001)
 
-See [Installation](docs/installation.md) for detailed setup and [Getting Started](docs/getting_started.md) for development guidance.
+## 📦 Deploy
 
-## 📊 The Data
-
-Four difficulty levels on [HuggingFace](https://huggingface.co/datasets/PrecisionNeuroscience/BrainStorm2026-track2):
-
-| Difficulty | Description | Use Case |
-|------------|-------------|----------|
-| `super_easy` | Crystal-clear signals | Understanding the signal |
-| `easy` | Clean signals, minimal noise | Initial development |
-| `medium` | Moderate noise | Testing robustness |
-| `hard` | Challenging conditions | **Final testing & live evaluation** |
-
-- **Array**: 1024 channels (32×32 grid)
-- **Sampling Rate**: 500 Hz
-- **Protocol**: WebSocket (JSON batches)
-
-See [Data](docs/data.md) for detailed format and signal processing guidance.
-
-## 🎨 What Makes a Great Solution?
-
-### User Experience (40%)
-- Instantly interpretable (< 1 second to understand)
-- Readable from 6 feet away (high contrast, large indicators)
-- Visualizes tuned **areas** relative to the array
-- Provides directional guidance for movement optimization
-- Unambiguous "found it" signal when positioned correctly
-
-### Technical Execution (40%)
-- Accurate identification of tuned regions
-- Real-time performance (low latency, smooth updates)
-- Robust to noise and bad channels
-- Aggregates signal over time to identify stable areas
-
-### Innovation (20%)
-- Novel visualization approaches beyond simple heatmaps
-- Creative signal processing
-- Compelling video demonstration
-
-## 🛠️ What You Can Modify
-
-✅ **You CAN**:
-- Modify or replace the example app completely
-- Build a custom backend/middleware (Python, Node, etc.)
-- Use any signal processing or visualization approach
-- Add any dependencies or frameworks
-
-❌ **You CANNOT**:
-- Modify the data streaming protocol
-- Change how data is transmitted during evaluation
-
-## 📦 Key Files
-
-```
-brainstorm2026-track2/
-├── scripts/
-│   ├── download.py       # Download datasets from HuggingFace
-│   ├── stream_data.py    # Stream data locally
-│   ├── serve.py          # Static file server for example app
-│   └── control_client.py # Send keyboard controls (live eval)
-├── example_app/          # Minimal reference implementation
-├── data/                 # Downloaded datasets (gitignored)
-└── docs/                 # Full documentation
+```bash
+cd calibration_app
+vercel
 ```
 
-## 🎥 Deliverables
+## 📁 Project Structure
 
-> **⚠️ Your submission is a VIDEO** — recorded during live evaluation and uploaded to YouTube.
+```
+calibration_app/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx              # Main calibration UI
+│   │   ├── layout.tsx
+│   │   └── globals.css
+│   ├── components/
+│   │   ├── TargetPractice.tsx
+│   │   ├── BubblePop.tsx
+│   │   ├── PathTracing.tsx
+│   │   ├── EdgeExplorer.tsx
+│   │   ├── PrecisionChallenge.tsx
+│   │   └── MissEffect.tsx
+│   └── lib/
+│       ├── dataLogger.ts         # Session data capture
+│       └── sounds.ts             # Audio feedback
+├── package.json
+└── tailwind.config.ts
+```
 
-1. **Video demo** (3-5 minutes) — Screen recording during live evaluation with voice narration
-2. **SUBMISSION.YAML** — Updated with your YouTube link and pushed to `main`
-3. **Your application** (code repository with documentation)
+## 🏆 Result
 
-See [Submissions](docs/submissions.md) for detailed instructions.
-
-## 🏥 Design for the Operating Room
-
-- **User**: Clinical operator with neuroscience PhD (see [User Persona](docs/user_persona.md))
-- **Environment**: Crowded, high-stress operating room
-- **Viewing Distance**: Up to 6 feet from screen
-- **Cognitive Load**: Must be immediately interpretable
-- **Stakes**: This guides permanent array placement in a patient's brain
-
-## 💡 Tips
-
-- Start simple and iterate
-- Test with streaming data early
-- **Develop with the `hard` dataset** — this matches final evaluation
-- Prioritize clarity over complexity
-- Think like a surgeon, not a researcher
-- Make it readable from 6 feet away
+**1st place** in BrainStorm 2026 Track 3 — $1,000 prize.
