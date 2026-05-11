@@ -2,6 +2,10 @@
 
 Build a real-time visualization tool to guide neurosurgeons in placing a brain-computer interface array over the optimal region of the motor cortex.
 
+## 🚀 New: Modern Web Application
+
+We've created a beautiful, production-ready web application with three visualization modes tailored to different user personas. Check out the [`web_app/`](./web_app/) directory for the full Next.js application ready to deploy on Vercel!
+
 ## 🎯 The Challenge
 
 Design and build a web application that:
