@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3001 (runs on port 3001 to avoid conflict with Track 2 app)
+Open http://localhost:3001
 
 ## Data Captured
 
